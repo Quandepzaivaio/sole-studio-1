@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SOLE STUDIO — Sneaker thiết kế riêng</title>
+<meta name="description" content="SOLE STUDIO — sneaker thiết kế riêng cho nhịp sống hằng ngày.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="topbar" id="topbarMsg"></div>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top">SOLE<span>.</span>STUDIO</a>
+    <nav class="main" aria-label="Điều hướng chính">
+      <a href="#top">TRANG CHỦ</a><a href="#shop">SẢN PHẨM</a><a href="#sale" id="navSale">KHUYẾN MẠI</a><a href="#story">CÂU CHUYỆN</a><a href="#policy">CHÍNH SÁCH</a><a href="#contact">LIÊN HỆ</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="btn light" id="accBtn" onclick="onAccountClick()">ĐĂNG NHẬP</button>
+      <button class="btn light hide-m" id="logoutBtn" onclick="logout()" hidden>ĐĂNG XUẤT</button>
+      <button class="btn green hide-m" id="adminBtn" onclick="openAdmin()" hidden>QUẢN TRỊ</button>
+      <button class="btn" onclick="openCart()">GIỎ HÀNG (<span id="cartCount">0</span>)</button>
+      <button class="hamburger" aria-label="Mở menu" aria-expanded="false" onclick="toggleDrawer()">☰</button>
+    </div>
+  </div>
+  <div class="drawer" id="drawer">
+    <a href="#shop" onclick="toggleDrawer()">Sản phẩm</a>
+    <a href="#sale" onclick="toggleDrawer()">Khuyến mại</a>
+    <a href="#story" onclick="toggleDrawer()">Câu chuyện</a>
+    <a href="#policy" onclick="toggleDrawer()">Chính sách</a>
+    <a href="#contact" onclick="toggleDrawer()">Liên hệ</a>
+    <button class="lnk" id="drAdmin" onclick="toggleDrawer();openAdmin()" hidden>Trang quản trị</button>
+    <button class="lnk" id="drLogout" onclick="toggleDrawer();logout()" hidden>Đăng xuất</button>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="hero-copy">
+    <div class="eyebrow">SOLE STUDIO / COLLECTION 001</div>
+    <h1>Own your<br>everyday.</h1>
+    <p>Sneaker thiết kế riêng cho nhịp sống hằng ngày. Tối giản trong đường nét, linh hoạt khi phối đồ và được phát triển với sự chú ý đến từng chi tiết.</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:15px"><a class="btn" href="#shop">KHÁM PHÁ BỘ SƯU TẬP ↗</a><a class="btn light" href="#story">VỀ SOLE STUDIO</a></div>
+  </div>
+  <div class="hero-art">
+      <img class="hero-img" src="img/hero.jpg" alt="SOLE STUDIO — sneaker">
+  </div>
+</section>
+<section class="retail-benefits"><div class="wrap benefits-row"><div><strong>01</strong><span>Giao hàng toàn quốc</span></div><div><strong>02</strong><span>Đổi size theo chính sách</span></div><div><strong>03</strong><span>Thanh toán COD / VietQR</span></div><div><strong>04</strong><span>Hỗ trợ chọn size</span></div></div></section>
+
+<!-- KHUYẾN MẠI -->
+<section class="sale-strip" id="sale" hidden>
+  <div class="sale-inner wrap">
+    <div class="sale-editorial">
+      <div class="sale-kicker"><span class="sale-dot"></span> SOLE STUDIO / SPECIAL DROP</div>
+      <div class="sale-headline"><span>FLASH</span><span class="sale-headline-outline">SALE</span></div>
+      <div class="sale-copy"><b>Ưu đãi có thời hạn.</b><span class="t" id="saleText"></span></div>
+      <div class="sale-timer-label">KẾT THÚC TRONG</div>
+      <div class="cd" id="countdown" aria-label="Thời gian còn lại"></div>
+      <button class="btn green sale-cta" onclick="showSaleOnly()">KHÁM PHÁ SẢN PHẨM ƯU ĐÃI ↗</button>
+      <div class="sale-footnote">SELECTED STYLES · LIMITED TIME</div>
+    </div>
+    <div class="sale-showcase" id="saleShowcase"></div>
+  </div>
+</section>
+
+<!-- SẢN PHẨM: lọc / tìm kiếm / sắp xếp -->
+<section class="section wrap" id="shop">
+  <div class="section-head"><div><div class="eyebrow">THE FIRST DROP</div><h2>Thiết kế dành cho bạn.</h2></div><p>Tìm đôi sneaker phù hợp với phong cách và nhịp sống của bạn.</p></div>
+  <div class="toolbar">
+    <div class="tb-row">
+      <div class="search"><label class="sr-only" for="fQ">Tìm kiếm sản phẩm</label><input id="fQ" type="search" placeholder="Tìm theo tên, màu, kiểu dáng…" autocomplete="off"><button type="button" aria-label="Tìm" tabindex="-1">⌕</button></div>
+      <label class="sr-only" for="fSort">Sắp xếp</label>
+      <select id="fSort">
+        <option value="featured">Sắp xếp: Nổi bật</option>
+        <option value="new">Mới nhất</option>
+        <option value="priceAsc">Giá: thấp → cao</option>
+        <option value="priceDesc">Giá: cao → thấp</option>
+        <option value="discount">Giảm giá nhiều nhất</option>
+        <option value="rating">Đánh giá cao nhất</option>
+        <option value="name">Tên A → Z</option>
+      </select>
+    </div>
+    <div class="chips" id="catChips" role="group" aria-label="Danh mục"></div>
+    <div class="tb-row">
+      <select id="fPrice" aria-label="Khoảng giá"><option value="">Mọi mức giá</option><option value="0-750000">Dưới 750.000 ₫</option><option value="750000-850000">750.000 – 850.000 ₫</option><option value="850000-99999999">Trên 850.000 ₫</option></select>
+      <select id="fColor" aria-label="Màu sắc"><option value="">Mọi màu</option></select>
+      <label class="chk"><input type="checkbox" id="fStock"> Còn hàng</label>
+      <label class="chk"><input type="checkbox" id="fSale"> Đang giảm giá</label>
+    </div>
+    <div class="count-line"><span id="resultCount"></span><button class="linkbtn" onclick="resetFilters()">Xóa bộ lọc</button></div>
+  </div>
+  <div class="products" id="productGrid" aria-live="polite"></div>
+</section>
+
+<section class="story" id="story">
+    <div class="story-art"><img src="img/story.jpg" alt="Sneaker SOLE STUDIO"></div>
+  <div class="story-copy"><div class="eyebrow" style="color:#c6ff4d">OUR POINT OF VIEW</div><h2>Không cần ồn ào.<br>Chỉ cần đúng chất.</h2><p>SOLE STUDIO bắt đầu từ ý tưởng tạo ra sneaker có bản sắc riêng nhưng vẫn dễ sử dụng mỗi ngày. Mỗi thiết kế hướng đến sự cân bằng giữa hình thức, tính ứng dụng và trải nghiệm mang.</p><p>Chúng tôi xem phản hồi thật, thông tin size rõ ràng và kiểm soát chất lượng là những phần quan trọng của trải nghiệm thương hiệu.</p><a class="btn green" href="#policy" style="align-self:flex-start">TÌM HIỂU CHÍNH SÁCH ↗</a></div>
+</section>
+
+<section class="section wrap" id="promise">
+  <div class="section-head"><div><div class="eyebrow">THE SOLE STANDARD</div><h2>Mua sắm rõ ràng hơn.</h2></div></div>
+  <div class="features">
+    <div class="feature"><b>01 / Hướng dẫn chọn size</b><p>Đo chiều dài bàn chân và đối chiếu bảng size trước khi đặt hàng. Nếu chưa chắc chắn, hãy liên hệ để được tư vấn.</p></div>
+    <div class="feature"><b>02 / Thông tin minh bạch</b><p>Mô tả chất liệu, màu sắc, giá bán và tình trạng sản phẩm được công bố rõ. Thông tin sản phẩm được cập nhật minh bạch để khách hàng lựa chọn.</p></div>
+    <div class="feature"><b>03 / Hỗ trợ sau mua</b><p>Chính sách đổi size và xử lý lỗi được công bố trước khi thanh toán. Điều kiện cuối cùng sẽ theo chính sách chính thức của cửa hàng.</p></div>
+  </div>
+</section>
+
+<section class="section wrap" id="sizeguide" style="padding-top:0">
+  <div class="section-head"><div><div class="eyebrow">SIZE GUIDE</div><h2>Bảng chọn size.</h2></div><p>Đo chiều dài bàn chân (từ gót đến ngón dài nhất) vào buổi chiều, rồi đối chiếu bảng bên dưới. Bảng mẫu — cần đối chiếu với phom thật khi có sản phẩm hoàn chỉnh.</p></div>
+  <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Size EU</th><th>39</th><th>40</th><th>41</th><th>42</th><th>43</th><th>44</th></tr></thead><tbody><tr><td><b>Chiều dài chân (cm)</b></td><td>24,5</td><td>25,0</td><td>25,5</td><td>26,5</td><td>27,0</td><td>27,5</td></tr></tbody></table></div>
+  <p class="muted">Chân bè hoặc cao: chọn lớn hơn 1 size. Chưa chắc chắn? <a href="#contact">Liên hệ để được tư vấn</a>.</p>
+</section>
+
+<!-- CHÍNH SÁCH -->
+<section class="section wrap" id="policy" style="padding-top:0">
+  <div class="section-head"><div><div class="eyebrow">POLICIES</div><h2>Chính sách cửa hàng.</h2></div></div>
+  <div class="tabs" role="tablist" id="policyTabs">
+    <button class="tab on" role="tab" data-t="return">ĐỔI TRẢ</button>
+    <button class="tab" role="tab" data-t="warranty">BẢO HÀNH</button>
+    <button class="tab" role="tab" data-t="ship">VẬN CHUYỂN</button>
+    <button class="tab" role="tab" data-t="privacy">BẢO MẬT</button>
+  </div>
+  <div class="panel" id="policyPanel" role="tabpanel"></div>
+</section>
+
+<!-- LIÊN HỆ + GOOGLE MAPS -->
+<section class="section wrap" id="contact" style="padding-top:0">
+  <div class="section-head"><div><div class="eyebrow">GET IN TOUCH</div><h2>Liên hệ &amp; góp ý.</h2></div><p>Gửi câu hỏi hoặc phản hồi cho SOLE STUDIO. Chúng tôi đọc mọi tin nhắn.</p></div>
+  <div class="contact-grid">
+    <form class="card" id="contactForm" onsubmit="submitContact(event)" novalidate>
+      <div class="field" style="margin-top:0"><label for="cType">Bạn muốn</label><select id="cType"><option>Liên hệ / tư vấn</option><option>Góp ý – phản hồi</option><option>Hỗ trợ đơn hàng</option></select></div>
+      <div class="row2">
+        <div class="field"><label for="cName">Họ và tên *</label><input id="cName" required maxlength="80" autocomplete="name"></div>
+        <div class="field"><label for="cPhone">Số điện thoại</label><input id="cPhone" maxlength="20" autocomplete="tel"></div>
+      </div>
+      <div class="field"><label for="cEmail">Email *</label><input id="cEmail" type="email" required maxlength="120" autocomplete="email"></div>
+      <div class="field"><label for="cMsg">Nội dung *</label><textarea id="cMsg" rows="4" required maxlength="1000"></textarea></div>
+      <div><div class="lbl">Mức độ hài lòng (không bắt buộc)</div><div class="rating-input" id="cRating" role="group" aria-label="Chấm điểm hài lòng"></div></div>
+      <label class="chk"><input type="checkbox" id="cConsent"> Tôi đồng ý để SOLE STUDIO lưu thông tin này nhằm phản hồi (xem <a href="#policy" onclick="renderPolicy('privacy')">Chính sách bảo mật</a>).</label>
+      <div class="err" id="cErr" role="alert"></div>
+      <button class="btn" type="submit">GỬI PHẢN HỒI ↗</button>
+      <p class="muted">Tin nhắn của bạn được lưu để cửa hàng tiếp nhận và phản hồi.</p>
+    </form>
+    <div class="card">
+      <div class="eyebrow">THÔNG TIN LIÊN HỆ</div>
+      <ul class="info-list" id="storeInfo"></ul>
+      <div class="map-wrap"><iframe id="mapFrame" title="Bản đồ Google Maps của cửa hàng" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn light small" id="mapOpen" target="_blank" rel="noopener">MỞ GOOGLE MAPS ↗</a><a class="btn small" id="mapDir" target="_blank" rel="noopener">CHỈ ĐƯỜNG ↗</a></div>
+      <p class="muted" style="margin-bottom:0">SOLE STUDIO bán hàng trực tuyến; địa chỉ này là văn phòng/điểm nhận đổi trả (mẫu), cập nhật trong Trang quản trị → Cài đặt.</p>
+    </div>
+  </div>
+</section>
+
+<section class="newsletter"><div class="wrap newsletter-inner"><div><h2>Be first to know.</h2><p>Đăng ký nhận thông tin về mẫu mới và đợt ra mắt. Bằng việc đăng ký, bạn đồng ý với <a href="#policy" onclick="renderPolicy('privacy')" style="text-decoration:underline">Chính sách bảo mật</a>.</p></div><form class="signup" onsubmit="subscribe(event)"><label class="sr-only" for="emailSignup">Email</label><input type="email" id="emailSignup" placeholder="Email của bạn" required><button type="submit">ĐĂNG KÝ ↗</button></form></div></section>
+</main>
+
+<footer><div class="wrap foot"><div><div class="logo">SOLE.STUDIO</div><p>Sneaker thiết kế riêng cho phong cách hằng ngày.<br>Sản phẩm, đơn hàng và thông tin thanh toán được công bố minh bạch.</p></div><div class="footlinks"><a href="#shop">Sản phẩm</a><a href="#story">Câu chuyện</a><a href="#policy">Chính sách</a><a href="#contact">Liên hệ</a><a href="https://www.tiktok.com/" target="_blank" rel="noopener">TikTok</a><a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/" target="_blank" rel="noopener">Facebook</a><a href="https://shopee.vn/" target="_blank" rel="noopener">Shopee</a><a href="#" onclick="openAdmin();return false">Quản trị cửa hàng</a></div></div></footer>
+
+<!-- Trang quản trị -->
+<div id="admin" role="region" aria-label="Trang quản trị"></div>
+<!-- Modal dùng chung -->
+<div class="modal" id="modal"></div>
+<div class="toast" id="toast" role="status"></div>
+<script src="js/app.js"></script>
+</body>
+</html>
